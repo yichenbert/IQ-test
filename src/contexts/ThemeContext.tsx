@@ -1,58 +1,90 @@
 import React, { createContext, useContext, useState, useEffect } from 'react'
-import { type ThemeMode, THEME_OPTIONS, type ThemeOption } from '../types/theme'
+import {
+  type DesignSystem,
+  type ColorMode,
+  DESIGN_SYSTEM_OPTIONS,
+  type DesignSystemOption,
+} from '../types/theme'
 
 interface ThemeContextType {
-  theme: ThemeMode
-  setTheme: (theme: ThemeMode) => void
-  currentThemeOption: ThemeOption
+  designSystem: DesignSystem
+  setDesignSystem: (ds: DesignSystem) => void
+  colorMode: ColorMode
+  setColorMode: (mode: ColorMode) => void
+  toggleColorMode: () => void
+  isDark: boolean
+  currentSystemOption: DesignSystemOption
 }
 
-const THEME_STORAGE_KEY = 'ai_iq_theme_v2'
+const DS_STORAGE_KEY = 'ai_iq_design_system_v3'
+const MODE_STORAGE_KEY = 'ai_iq_color_mode_v3'
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [theme, setThemeState] = useState<ThemeMode>(() => {
+  const [designSystem, setDesignSystemState] = useState<DesignSystem>(() => {
     try {
-      const saved = localStorage.getItem(THEME_STORAGE_KEY)
-      if (saved && (saved === 'parchment' || saved === 'dark-matrix' || saved === 'midnight-parchment' || saved === 'academic-paper')) {
-        return saved as ThemeMode
+      const saved = localStorage.getItem(DS_STORAGE_KEY)
+      if (saved === 'liquid-glass' || saved === 'material-3' || saved === 'fluent-2') {
+        return saved
       }
     } catch {}
-    // Default to Claude parchment!
-    return 'parchment'
+    return 'liquid-glass'
   })
+
+  const [colorMode, setColorModeState] = useState<ColorMode>(() => {
+    try {
+      const saved = localStorage.getItem(MODE_STORAGE_KEY)
+      if (saved === 'light' || saved === 'dark') {
+        return saved
+      }
+      if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches) {
+        return 'dark'
+      }
+    } catch {}
+    return 'light'
+  })
+
+  const isDark = colorMode === 'dark'
 
   useEffect(() => {
     try {
-      localStorage.setItem(THEME_STORAGE_KEY, theme)
+      localStorage.setItem(DS_STORAGE_KEY, designSystem)
+      localStorage.setItem(MODE_STORAGE_KEY, colorMode)
     } catch {}
 
-    const option = THEME_OPTIONS.find(t => t.id === theme) || THEME_OPTIONS[0]
     const root = document.documentElement
+    root.setAttribute('data-design', designSystem)
+    root.setAttribute('data-mode', colorMode)
+    // Keep data-theme for composite selectors if needed
+    root.setAttribute('data-theme', `${designSystem}-${colorMode}`)
 
-    // Set data-theme attribute
-    root.setAttribute('data-theme', theme)
-
-    // Toggle dark class
-    if (option.isDark) {
+    if (isDark) {
       root.classList.add('dark')
     } else {
       root.classList.remove('dark')
     }
+  }, [designSystem, colorMode, isDark])
 
-    // Set background color on body
-    document.body.style.backgroundColor = option.previewBg
-  }, [theme])
+  const setDesignSystem = (ds: DesignSystem) => setDesignSystemState(ds)
+  const setColorMode = (mode: ColorMode) => setColorModeState(mode)
+  const toggleColorMode = () => setColorModeState(prev => (prev === 'light' ? 'dark' : 'light'))
 
-  const setTheme = (newTheme: ThemeMode) => {
-    setThemeState(newTheme)
-  }
-
-  const currentThemeOption = THEME_OPTIONS.find(t => t.id === theme) || THEME_OPTIONS[0]
+  const currentSystemOption =
+    DESIGN_SYSTEM_OPTIONS.find(opt => opt.id === designSystem) || DESIGN_SYSTEM_OPTIONS[0]
 
   return (
-    <ThemeContext.Provider value={{ theme, setTheme, currentThemeOption }}>
+    <ThemeContext.Provider
+      value={{
+        designSystem,
+        setDesignSystem,
+        colorMode,
+        setColorMode,
+        toggleColorMode,
+        isDark,
+        currentSystemOption,
+      }}
+    >
       {children}
     </ThemeContext.Provider>
   )

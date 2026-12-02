@@ -1,50 +1,66 @@
-export type ThemeMode = 'parchment' | 'dark-matrix' | 'midnight-parchment' | 'academic-paper'
+export type DesignSystem = 'liquid-glass' | 'material-3' | 'fluent-2'
+export type ColorMode = 'light' | 'dark'
 
-export interface ThemeOption {
-  id: ThemeMode
+export interface DesignSystemOption {
+  id: DesignSystem
   name: string
+  vendor: string
+  badge: string
   subtitle: string
-  icon: string
-  previewBg: string
-  previewAccent: string
-  isDark: boolean
+  lightSwatch: { bg: string; surface: string; accent: string }
+  darkSwatch: { bg: string; surface: string; accent: string }
 }
 
-export const THEME_OPTIONS: ThemeOption[] = [
+export const DESIGN_SYSTEM_OPTIONS: DesignSystemOption[] = [
   {
-    id: 'parchment',
-    name: 'Claude 羊皮纸',
-    subtitle: '温润米黄纸张 · 陶土暖褐 · 典雅衬线',
-    icon: '📜',
-    previewBg: '#F5F1E9',
-    previewAccent: '#D97757',
-    isDark: false,
+    id: 'liquid-glass',
+    name: 'Liquid Glass',
+    vendor: 'Apple',
+    badge: 'iOS 26 · macOS',
+    subtitle: '流体光学折射 · 双层高光描边 · 悬浮胶囊栏',
+    lightSwatch: {
+      bg: '#EAF0FB',
+      surface: 'rgba(255, 255, 255, 0.72)',
+      accent: '#007AFF',
+    },
+    darkSwatch: {
+      bg: '#070B16',
+      surface: 'rgba(30, 41, 68, 0.65)',
+      accent: '#0A84FF',
+    },
   },
   {
-    id: 'midnight-parchment',
-    name: '墨香夜读',
-    subtitle: '暖调炭黑 · 琥珀陶土 · 沉浸护眼',
-    icon: '☕',
-    previewBg: '#141312',
-    previewAccent: '#E07A57',
-    isDark: true,
+    id: 'material-3',
+    name: 'Material Design 3',
+    vendor: 'Google',
+    badge: 'Material You',
+    subtitle: '动态色调容器 · Tonal 表面层级 · 全胶囊控件',
+    lightSwatch: {
+      bg: '#F8F9FF',
+      surface: '#EBEEF7',
+      accent: '#0B57D0',
+    },
+    darkSwatch: {
+      bg: '#111318',
+      surface: '#1E2026',
+      accent: '#A8C7FA',
+    },
   },
   {
-    id: 'dark-matrix',
-    name: '深空矩阵',
-    subtitle: '科技深蓝 · 极光靛蓝 · 赛博暗黑',
-    icon: '🌌',
-    previewBg: '#090D16',
-    previewAccent: '#6366F1',
-    isDark: true,
-  },
-  {
-    id: 'academic-paper',
-    name: '博雅白卷',
-    subtitle: '学者纯白 · 牛津深蓝 · 极简学风',
-    icon: '🏛️',
-    previewBg: '#F1F5F9',
-    previewAccent: '#1D4ED8',
-    isDark: false,
+    id: 'fluent-2',
+    name: 'Fluent Design 2',
+    vendor: 'Microsoft',
+    badge: 'Win11 Mica',
+    subtitle: '云母与亚克力材质 · 1px 微光描边 · 建筑感圆角',
+    lightSwatch: {
+      bg: '#F3F3F3',
+      surface: '#FFFFFF',
+      accent: '#0067C0',
+    },
+    darkSwatch: {
+      bg: '#191919',
+      surface: '#2B2B2B',
+      accent: '#60CDFF',
+    },
   },
 ]

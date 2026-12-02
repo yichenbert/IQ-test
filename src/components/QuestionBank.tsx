@@ -438,7 +438,7 @@ export const QuestionBank: React.FC<QuestionBankProps> = ({
                             <span
                               className={`w-5 h-5 rounded-md flex items-center justify-center font-bold shrink-0 ${
                                 isCorrect && isExpanded
-                                  ? 'bg-emerald-500 text-slate-950'
+                                  ? 'bg-emerald-600 text-white'
                                   : 'bg-slate-800 text-slate-400'
                               }`}
                             >

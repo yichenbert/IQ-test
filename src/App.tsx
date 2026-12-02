@@ -12,14 +12,17 @@ import {
   saveAIBenchmarkSession,
 } from './utils/storage'
 import { Header, type TabType } from './components/Header'
+import { AmbientBackdrop } from './components/AmbientBackdrop'
 import { QuestionBank } from './components/QuestionBank'
 import { TestArena } from './components/TestArena'
 import { AIBenchmark } from './components/AIBenchmark'
 import { HistoryRecords } from './components/HistoryRecords'
 import { QuestionModal } from './components/QuestionModal'
 import { AIQuestionImporter } from './components/AIQuestionImporter'
+import { useTheme } from './contexts/ThemeContext'
 
 export function App() {
+  const { currentSystemOption, isDark } = useTheme()
   const [activeTab, setActiveTab] = useState<TabType>('bank')
   const [questions, setQuestions] = useState<Question[]>([])
   const [llmConfig, setLlmConfig] = useState<LLMConfig>(loadLLMConfig)
@@ -69,7 +72,6 @@ export function App() {
   }
 
   const handleImportQuestions = (imported: Question[]) => {
-    // Merge or replace
     const existingIds = new Set(questions.map(q => q.id))
     const merged = [...questions]
     imported.forEach(q => {
@@ -116,8 +118,11 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0b0f19] text-slate-200 flex flex-col font-sans selection:bg-indigo-500 selection:text-white">
-      {/* Top Navbar */}
+    <div className="app-root-canvas relative min-h-screen flex flex-col font-sans transition-colors duration-300 selection:bg-blue-500/25">
+      {/* Dynamic Spatial / Mica Backdrop */}
+      <AmbientBackdrop />
+
+      {/* Top Navbar / Floating Capsule Dock */}
       <Header
         activeTab={activeTab}
         onTabChange={setActiveTab}
@@ -126,7 +131,7 @@ export function App() {
       />
 
       {/* Main View Area */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
         {activeTab === 'bank' && (
           <QuestionBank
             questions={questions}
@@ -199,11 +204,13 @@ export function App() {
       )}
 
       {/* Footer */}
-      <footer className="border-t border-slate-900 bg-slate-950/40 py-5 text-center text-xs text-slate-500 mt-8">
+      <footer className="app-footer relative z-10 py-5 text-center text-xs mt-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <span className="font-medium">AI-IQ Matrix · 高阶智能体与数理逻辑基准测试平台</span>
-          <span className="font-mono text-[11px] text-slate-500">
-            Powered by KaTeX · React · Tailwind CSS
+          <span className="font-medium">
+            AI-IQ Matrix · 高阶智能体与数理逻辑基准测试平台
+          </span>
+          <span className="font-mono text-[11px] opacity-80">
+            {currentSystemOption.vendor} {currentSystemOption.name} ({isDark ? 'Dark' : 'Light'}) · KaTeX · React
           </span>
         </div>
       </footer>

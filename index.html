@@ -1,13 +1,29 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="parchment">
+<html lang="zh-CN" data-design="liquid-glass" data-mode="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AI-IQ Matrix | 高阶智能体与数理逻辑智商测试库</title>
     <meta name="description" content="AI智商测试与基准评测平台，支持题库自由增删改查、LaTeX数学公式实时渲染、大模型自动化评测与常模智商估算" />
+    <script>
+      (function () {
+        try {
+          var ds = localStorage.getItem('ai_iq_design_system_v3') || 'liquid-glass';
+          var mode = localStorage.getItem('ai_iq_color_mode_v3');
+          if (mode !== 'light' && mode !== 'dark') {
+            mode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          var root = document.documentElement;
+          root.setAttribute('data-design', ds);
+          root.setAttribute('data-mode', mode);
+          root.setAttribute('data-theme', ds + '-' + mode);
+          if (mode === 'dark') root.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   </head>
   <body class="transition-colors duration-300">
     <div id="root"></div>
